@@ -40,6 +40,43 @@ public class Aliens {
     } // FIN DEL CONSTRUCTOR
 
 
+
+  //=================== Agregar Brazos ===================
+
+  public boolean agregarBrazos(int cantidad) {
+
+      if (cantidad < 0) {
+          return false;
+      }else if (this.numeroDeBrazos + this.numeroDePies + cantidad > 10) {
+          System.out.println("¡Excede el límite de extremidades!");
+          return false;
+      }
+
+      this.numeroDeBrazos += cantidad;
+
+      System.out.println("¡Brazos agregados correctamente!");
+      return true;
+  }
+
+
+  //=================== Agregar Piernas ===================
+
+  public boolean agregarPiernas(int cantidad) {
+
+      if (cantidad < 0) {
+          return false;
+      }else if (this.numeroDeBrazos + this.numeroDePies + cantidad > 10) {
+          System.out.println("¡Excede el límite de extremidades!");
+          return false;
+      }
+
+      this.numeroDePies += cantidad;
+
+      System.out.println("¡Piernas agregadas correctamente!");
+      return true;
+  }
+
+    
     //=================== Métodos GET ===================
 
     public int getTamanio() {
