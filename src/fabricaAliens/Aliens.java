@@ -12,6 +12,8 @@ public class Aliens {
     private double precioDeOjos;
     private double precioDelCuerpo;
     private double precioDeExtremidad;
+    
+    public double precioTotal = 0;
 
     //=================== Constructor ===================
 
@@ -53,6 +55,7 @@ public class Aliens {
       }
 
       this.numeroDeBrazos += cantidad;
+      calcularPrecioTotal();
 
       System.out.println("¡Brazos agregados correctamente!");
       return true;
@@ -71,10 +74,60 @@ public class Aliens {
       }
 
       this.numeroDePies += cantidad;
+      calcularPrecioTotal();
 
       System.out.println("¡Piernas agregadas correctamente!");
       return true;
   }
+
+
+//=============== Agregar Ojos =================
+
+public boolean agregarOjos(int cantidad) {
+
+    if (cantidad < 0) {
+        return false;
+
+    } else if (this.tamanio >= 5 && this.tamanio <= 10 && cantidad <= 3) {
+
+        this.numeroDeOjos += cantidad;
+        calcularPrecioTotal();
+        System.out.println("¡Ojos agregados correctamente!");
+        return true;
+
+    } else if (this.tamanio > 10 && this.tamanio <= 20 && cantidad <= 5) {
+
+        this.numeroDeOjos += cantidad;
+        calcularPrecioTotal();
+        System.out.println("¡Ojos agregados correctamente!");
+        return true;
+
+    } else if (this.tamanio > 20 && this.tamanio <= 30 && cantidad <= 7) {
+
+        this.numeroDeOjos += cantidad;
+        calcularPrecioTotal();
+        System.out.println("¡Ojos agregados correctamente!");
+        return true;
+    }
+
+    System.out.println("¡Excede el límite de ojos!");
+    return false;
+}
+
+
+
+
+//=============== Calcular Precio Total =================
+
+public void calcularPrecioTotal() {
+
+  this.precioTotal = this.precioDelCuerpo
+          + ((this.numeroDeBrazos + this.numeroDePies) * this.precioDeExtremidad)
+          + (this.numeroDeOjos * this.precioDeOjos);
+
+}
+
+	
 
     
     //=================== Métodos GET ===================
@@ -110,6 +163,10 @@ public class Aliens {
     public double getPrecioDeExtremidad() {
         return precioDeExtremidad;
     }
+    
+    public double getprecioTotal() {
+    	return precioTotal;
+    }
 
 
     //=================== Método IMPRIMIR ===================
@@ -125,6 +182,7 @@ public class Aliens {
         System.out.println("Precio del cuerpo: " + precioDelCuerpo);
         System.out.println("Precio de extremidad: " + precioDeExtremidad);
         System.out.println("Precio de ojos: " + precioDeOjos);
+        System.out.println("Precio Total del Producto: " + precioTotal);
 
     }
 
